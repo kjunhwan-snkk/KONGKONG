@@ -425,8 +425,9 @@ function selectPlace(id, moveMap){
   var item = document.querySelector('.item[data-id="'+id+'"]');
   if(item) item.scrollIntoView({block:"nearest"});
   if(moveMap && mapReady && p.lat!=null){
-    map.panTo(new naver.maps.LatLng(p.lat,p.lng));
+    /* 줌을 먼저 바꾸고 나서 이동해야 panTo 애니메이션이 취소되지 않는다 */
     if(map.getZoom()<12) map.setZoom(13);
+    map.panTo(new naver.maps.LatLng(p.lat,p.lng));
   } else if(moveMap && mapReady && p.lat==null && !p.geoFailed){
     pendingPanId=id;
     enqueueGeocode([p], true);
@@ -641,8 +642,8 @@ function processGeocode(){
         if(pendingPanId>=0){
           var sel=PLACES[pendingPanId];
           if(sel && sel.lat!=null){
-            map.panTo(new naver.maps.LatLng(sel.lat,sel.lng));
             if(map.getZoom()<12) map.setZoom(13);
+            map.panTo(new naver.maps.LatLng(sel.lat,sel.lng));
             pendingPanId=-1;
           } else if(sel && sel.geoFailed){
             pendingPanId=-1;
