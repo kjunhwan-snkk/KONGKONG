@@ -1000,7 +1000,7 @@ function updateFavDot(){
 
 /* ---------- report ---------- */
 $('reportBtn').addEventListener('click',function(){
-  var url='';
+  var url='https://docs.google.com/forms/d/e/1FAIpQLScSju07IhZ6DqF3i7BimbUK_IuhdEGlwrD_eXO5X6q8G0jemw/viewform';
   if(url){ window.open(url,'_blank'); return; }
   showModal('장소 제보',[
     {label:'가게 이름·주소를 적어 제보하기', fn:function(){ window.open('mailto:kjunhwan@gmail.com?subject='+encodeURIComponent('[콩콩지도] 장소 제보')+'&body='+encodeURIComponent('가게 이름:\n주소:\n동반 조건:\n'),'_blank'); }}
